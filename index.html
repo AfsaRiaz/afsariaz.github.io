@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afsa Riaz — Portfolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #2563eb;
+      --deep-blue: #1e40af;
+      --light-blue: #3b82f6;
+      --accent-blue: #60a5fa;
+      --pale-blue: #dbeafe;
+      --background-blue: #f8fafc;
+      --text-dark: #1e293b;
+      --text-medium: #475569;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--background-blue) 0%, var(--pale-blue) 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+    .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
+    .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
+    .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
+    .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }
+    .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }
+    .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; }
+      50% { transform: translateY(-50vh) rotate(180deg); opacity: 0.3; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(37, 99, 235, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar.scrolled {
+      background: rgba(30, 64, 175, 0.98);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-nav { margin: 0 auto; }
+    
+    .navbar .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 1rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .navbar .nav-link:hover::before {
+      left: 100%;
+    }
+
+    .navbar .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+      position: relative;
+    }
+
+    .profile-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .hero img {
+      width: 280px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-xl);
+      transition: all 0.3s ease;
+      animation: profileFloat 6s ease-in-out infinite;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 25px 50px -12px rgb(37 99 235 / 0.25);
+    }
+
+    @keyframes profileFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .profile-container::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      background: linear-gradient(45deg, var(--primary-blue), var(--accent-blue), var(--light-blue), var(--primary-blue));
+      border-radius: 50%;
+      z-index: -1;
+      animation: rotate 10s linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: slideUp 1s ease 0.5s forwards;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-medium);
+      max-width: 1200px;
+      margin: 0 auto;
+      line-height: 1.8;
+      text-align: justify;
+      opacity: 0;
+      animation: slideUp 1s ease 0.8s forwards;
+    }
+
+    .hero p a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .hero p a:hover {
+      color: var(--light-blue);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Styling */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--deep-blue);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      border-radius: 2px;
+    }
+
+    .site-section {
+      background: var(--white);
+      margin: 2rem 0;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(37, 99, 235, 0.1);
+      opacity: 0;
+      transform: translateY(30px);
+      animation: sectionFadeIn 0.8s ease forwards;
+    }
+
+    .site-section:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-blue);
+    }
+
+    @keyframes sectionFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .site-section:nth-child(2) { animation-delay: 0.2s; }
+    .site-section:nth-child(3) { animation-delay: 0.4s; }
+    .site-section:nth-child(4) { animation-delay: 0.6s; }
+    .site-section:nth-child(5) { animation-delay: 0.8s; }
+    .site-section:nth-child(6) { animation-delay: 1s; }
+
+    .content-block {
+      padding: 1rem 0;
+      margin-bottom: 1rem;
+    }
+
+    .content-block h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--deep-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .content-block p, .content-block ul {
+      color: var(--text-medium);
+      font-size: 1rem;
+    }
+
+    .content-block ul {
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .content-block li {
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .content-block li::marker {
+      color: var(--primary-blue);
+    }
+
+    .content-block strong {
+      color: var(--deep-blue);
+      font-weight: 600;
+    }
+
+    .content-block a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .content-block a:hover {
+      color: var(--light-blue);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 100%);
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: footerShine 3s ease-in-out infinite;
+    }
+
+    @keyframes footerShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    footer p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero img {
+        width: 220px;
+        height: 260px;
+      }
+      
+      .site-section {
+        padding: 1.5rem;
+        margin: 1rem 0;
+      }
+      
+      .navbar .nav-link {
+        margin: 0 0.5rem;
+      }
+    }
+
+    /* Scroll animations */
+    @media (prefers-reduced-motion: no-preference) {
+      .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+      
+      .animate-on-scroll.animated {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="publications.html">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="certifications.html">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Add padding to account for fixed navbar -->
+  <div style="padding-top: 100px;"></div>
+
+  <!-- Hero / Intro -->
+  <section class="container hero" aria-label="intro">
+    <div class="profile-container">
+      <img src="afsa.jpeg" alt="Afsa Riaz — profile picture">
+    </div>
+    <h1>Afsa Riaz</h1>
+    <p>
+       I am a dedicated and academically accomplished software engineer with a strong passion for teaching, research, and problem-solving. I have a solid foundation in Natural Language Processing (NLP), data analysis, and full-stack web development. With experience as an instructor and mentor, I bring excellent communication skills and a proven record of academic excellence. I am currently pursuing my Master's degree in Software Engineering from <a href="https://www.muet.edu.pk/" target="_blank">Mehran University of Engineering and Technology</a>, where my ongoing research focuses on low-resource languages in NLP.
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section class="container site-section animate-on-scroll" aria-label="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="content-block">
+      <p><strong>Email:</strong> afsa.riaz123@gmail.com</p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/afsashaikh" target="_blank" rel="noopener">www.linkedin.com/in/afsashaikh</a></p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="container site-section animate-on-scroll" aria-label="education">
+    <h2 class="section-title">Education</h2>
+    <div class="content-block">
+      <h5>M.E. in Software Engineering</h5>
+      <p><em>Mehran University of Engineering and Technology (2024 – Present)</em></p>
+      <ul>
+        <li>CGPA: 3.96/4.00</li>
+        <li>Thesis: Applying BERT for Textual Analysis in Low Resource Language</li>
+        <li>Specializations: Research Methodology, Data Mining, Natural Language Processing</li>
+      </ul>
+    </div>
+    <div class="content-block">
+      <h5>B.E. in Software Engineering</h5>
+      <p><em>Mehran University of Engineering and Technology (2019 – 2023)</em></p>
+      <ul>
+        <li>CGPA: 3.85/4.00</li>
+        <li>Thesis: Topic Modeling and Sentiment Analysis of Roman-Urdu based Product Reviews</li>
+        <li>Honors: First Position Holder and Silver Medalist</li>
+        <li>Specializations: Programming Fundamentals, Web Engineering, Database Systems, Software Quality Engineering</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Awards & Achievements -->
+  <section class="container site-section animate-on-scroll" aria-label="awards">
+    <h2 class="section-title">Awards and Achievements</h2>
+    <div class="content-block">
+      <ul>
+        <li>Merit Certificate for performance in B.E (Software) – <strong>MUET, Jamshoro</strong></li>
+        <li>Silver Medal for First Position in B.E – <strong>MUET, Jamshoro</strong></li>
+        <li>Second Position Holder – <strong>FEECE, MUET, Jamshoro</strong></li>
+        <li>Received Laptop on Merit – <strong>PM Youth Laptop Scheme 2023</strong></li>
+        <li>Awarded PKR 20,000 annually for First Position in B.E – <strong>MUET, Jamshoro</strong></li>
+        <li>Scored 93 in MUET Entrance Exam (Record-breaking score) - <strong>MUET Entry Test 2019</strong></li>
+        <li>Awarded PKR 25,000 for A-1 Grade in SSC – <strong>Govt. of Pakistan</strong></li>
+        <li>6th Position in Inter School Math Olympiad (ISMO) – <strong>PakTurk International School, Jamshoro</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Technology Stack -->
+  <section class="container site-section animate-on-scroll" aria-label="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="content-block">
+      <ul>
+        <li><strong>Languages:</strong> Python, C++, Java, HTML, CSS(including Bootstrap), PHP, SQL</li>
+        <li><strong>Libraries:</strong> Numpy, Pandas, Matplotlib, Seaborn, WordCloud, NLTK, Gensim, Scikit-Learn, Tensorflow</li>
+        <li><strong>Tools:</strong> Google Colab, VS Code, GitHub, Octoparse, XAMPP, LaTeX, MS Office, PowerBI</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section class="container site-section animate-on-scroll" aria-label="languages">
+    <h2 class="section-title">Languages</h2>
+    <div class="content-block">
+      <ul>
+        <li>English (Working Proficiency)</li>
+        <li>Urdu (Native)</li>
+        <li>Arabic (Basic)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- References -->
+  <section class="container site-section animate-on-scroll mb-5" aria-label="references">
+    <h2 class="section-title">References</h2>
+    <div class="content-block">
+      <ul>
+        <li>References will be furnished upon request.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Afsa Riaz</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

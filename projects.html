@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Afsa Riaz</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #2563eb;
+      --deep-blue: #1e40af;
+      --light-blue: #3b82f6;
+      --accent-blue: #60a5fa;
+      --pale-blue: #dbeafe;
+      --background-blue: #f8fafc;
+      --text-dark: #1e293b;
+      --text-medium: #475569;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--background-blue) 0%, var(--pale-blue) 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+    .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
+    .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
+    .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
+    .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }
+    .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }
+    .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; }
+      50% { transform: translateY(-50vh) rotate(180deg); opacity: 0.3; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(37, 99, 235, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar.scrolled {
+      background: rgba(30, 64, 175, 0.98);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-nav { margin: 0 auto; }
+    
+    .navbar .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 1rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .navbar .nav-link:hover::before {
+      left: 100%;
+    }
+
+    .navbar .nav-link:hover, .navbar .nav-link.active {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      position: relative;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: slideUp 1s ease 0.3s forwards;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      border-radius: 2px;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Project Cards */
+    .project-card {
+      background: var(--white);
+      border: 1px solid rgba(37, 99, 235, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: cardFadeIn 0.8s ease forwards;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue), var(--light-blue));
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-blue);
+    }
+
+    .project-card:hover::before {
+      height: 6px;
+    }
+
+    @keyframes cardFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.2s; }
+    .project-card:nth-child(3) { animation-delay: 0.3s; }
+    .project-card:nth-child(4) { animation-delay: 0.4s; }
+    .project-card:nth-child(5) { animation-delay: 0.5s; }
+    .project-card:nth-child(6) { animation-delay: 0.6s; }
+
+    .project-card h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--deep-blue);
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      font-size: 1rem;
+      color: var(--text-medium);
+      line-height: 1.7;
+      text-align: justify;
+      margin-bottom: 1rem;
+    }
+
+    .project-card a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .project-card a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-blue);
+      transition: width 0.3s ease;
+    }
+
+    .project-card a:hover {
+      color: var(--light-blue);
+    }
+
+    .project-card a:hover::after {
+      width: 100%;
+    }
+
+    .tech-stack {
+      background: var(--pale-blue);
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-medium);
+      font-style: italic;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 100%);
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: footerShine 3s ease-in-out infinite;
+    }
+
+    @keyframes footerShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    footer p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .project-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .navbar .nav-link {
+        margin: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="publications.html">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="certifications.html">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Add padding to account for fixed navbar -->
+  <div style="padding-top: 100px;"></div>
+
+  <!-- Page Header -->
+  <div class="container page-header">
+    <h1>Projects</h1>
+  </div>
+
+  <!-- Projects Section -->
+  <section class="container mt-4 mb-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="project-card">
+          <h5>Finding Hidden Themes in Roman Urdu Reviews: A Topic Modeling Based Analysis</h5>
+          <p><a href="https://github.com/AfsaRiaz/TopicModeling" target="_blank">View Project</a></p>
+          <p>
+            I worked on extracting hidden topics from 8,000 Roman Urdu reviews using different topic modeling techniques such as LDA, LSA, NMF, and BERTopic. I also tuned the parameters to find the best number of topics for each model. The results showed that BERTopic gave the most meaningful topics with the highest coherence score, making it the best performer among all models.
+          </p>
+          <div class="tech-stack">
+            <strong>Libraries Used:</strong> Pandas, Matplotlib, WordCloud, Gensim, Scikit-Learn, BERTopic
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6">
+        <div class="project-card">
+          <h5>Understanding Customer Opinions: Sentiment Analysis in Resource Poor Roman Urdu Language</h5>
+          <p><a href="https://github.com/AfsaRiaz/Sentiment-Analysis-on-Roman-Urdu-Reviews" target="_blank">View Project</a></p>
+          <p>
+            In this project, I collected 8,000 Roman Urdu product reviews from Daraz.pk using Octoparse tool After performing multiple data cleaning steps, I applied machine learning models including Naive Bayes, Logistic Regression, and Support Vector Machines for sentiment classification. Using the TF-IDF vector space model, SVM achieved the best performance, showing strong results in detecting customer sentiments from resource-scarce Roman Urdu data.
+          </p>
+          <div class="tech-stack">
+            <strong>Libraries Used:</strong> Numpy, Pandas, Matplotlib, Scikit-Learn
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="project-card">
+          <h5>Passenger Survival Analysis on the Titanic Dataset</h5>
+          <p><a href="https://github.com/AfsaRiaz/Naive-Bayes-Implementation-on-Titanic-Dataset" target="_blank">View Project</a></p>
+          <p>
+            In this project, I worked on the classic Titanic dataset to predict passenger survival using machine learning. The workflow included data cleaning to handle missing and redundant values, followed by detailed exploratory data analysis (EDA) with univariate and bivariate insights. Finally, I built a Naive Bayes classifier to predict survival on unseen data, showcasing the complete pipeline from preprocessing to model building.
+          </p>
+          <div class="tech-stack">
+            <strong>Libraries Used:</strong> Pandas, Matplotlib, Seaborn, Scikit-Learn
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="project-card">
+          <h5>Diabetes Prediction System Web App Using Python Streamlit</h5>
+          <p><a href="https://github.com/AfsaRiaz/diabetes_prediction" target="_blank">View Project</a> | <a href="https://diabetesprediction-19sw01.streamlit.app/" target="_blank">View Web App</a></p>
+          <p>
+            In this project, I developed a web-based Diabetes Prediction System using Python and Streamlit. The app allows users to input medical attributes and receive instant predictions about the likelihood of diabetes. Behind the scenes, machine learning model is used for prediction, making the system interactive and user-friendly.
+          </p>
+          <div class="tech-stack">
+            <strong>Libraries Used:</strong> Numpy, Pandas, Matplotlib, Seaborn, Scikit-Learn, Streamlit, Pickle
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="project-card">
+          <h5>Customer Churn Prediction with Artificial Neural Networks</h5>
+          <p><a href="https://github.com/AfsaRiaz/Churn-Prediction" target="_blank">View Project</a></p>
+          <p>
+            In this project, I designed an Artificial Neural Network (ANN) with multiple hidden layers, ReLU activations, and dropout regularization to predict customer churn. The model was trained on structured customer data and achieved strong accuracy in identifying churn risk.
+          </p>
+          <div class="tech-stack">
+            <strong>Libraries Used:</strong> Numpy, Pandas, Matplotlib, Scikit-Learn, Tensorflow
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="project-card">
+          <h5>Uncovering Insights: EDA on Mobile Dataset</h5>
+          <p><a href="https://github.com/AfsaRiaz/Mobile-Dataset-EDA" target="_blank">View Project</a></p>
+          <p>
+            In this project, I carried out Exploratory Data Analysis (EDA) on a mobile dataset using Python libraries such as Pandas, Matplotlib, and Seaborn. The analysis included data cleaning, feature distributions, and visualization of key patterns to extract actionable insights.
+          </p>
+          <div class="tech-stack">
+            <strong>Libraries Used:</strong> Pandas, Matplotlib, Seaborn
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Afsa Riaz</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>

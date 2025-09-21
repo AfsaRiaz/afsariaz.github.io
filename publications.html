@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications — Afsa Riaz</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #2563eb;
+      --deep-blue: #1e40af;
+      --light-blue: #3b82f6;
+      --accent-blue: #60a5fa;
+      --pale-blue: #dbeafe;
+      --background-blue: #f8fafc;
+      --text-dark: #1e293b;
+      --text-medium: #475569;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--background-blue) 0%, var(--pale-blue) 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent-blue);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 2s; }
+    .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 4s; }
+    .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 6s; }
+    .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 8s; }
+    .particle:nth-child(6) { width: 7px; height: 7px; left: 60%; animation-delay: 10s; }
+    .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 12s; }
+    .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 14s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 16s; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; }
+      50% { transform: translateY(-50vh) rotate(180deg); opacity: 0.3; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(37, 99, 235, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar.scrolled {
+      background: rgba(30, 64, 175, 0.98);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-nav { margin: 0 auto; }
+    
+    .navbar .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 1rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .navbar .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .navbar .nav-link:hover::before {
+      left: 100%;
+    }
+
+    .navbar .nav-link:hover, .navbar .nav-link.active {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      position: relative;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: slideUp 1s ease 0.3s forwards;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      border-radius: 2px;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Publication Cards */
+    .pub-card {
+      background: var(--white);
+      border: 1px solid rgba(37, 99, 235, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: justify;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: cardFadeIn 0.8s ease forwards;
+    }
+
+    .pub-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue), var(--light-blue));
+      transition: all 0.3s ease;
+    }
+
+    .pub-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent-blue);
+    }
+
+    .pub-card:hover::before {
+      height: 7px;
+    }
+
+    @keyframes cardFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pub-card:nth-child(1) { animation-delay: 0.1s; }
+    .pub-card:nth-child(2) { animation-delay: 0.3s; }
+    .pub-card:nth-child(3) { animation-delay: 0.5s; }
+
+    .pub-card h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--deep-blue);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .pub-meta {
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .pub-meta strong {
+      color: var(--deep-blue);
+      font-weight: 600;
+    }
+
+    .pub-card p {
+      margin-bottom: 0.8rem;
+      color: var(--text-medium);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .abstract {
+      background: var(--pale-blue);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: var(--text-medium);
+      position: relative;
+    }
+
+    .abstract::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      font-size: 4rem;
+      color: var(--accent-blue);
+      font-family: 'Playfair Display', serif;
+      opacity: 0.3;
+    }
+
+    .pub-card a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      display: inline-block;
+      padding: 0.7rem 1.5rem;
+      background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+      color: var(--white) !important;
+      border-radius: 25px;
+      margin-top: 1rem;
+    }
+
+    .pub-card a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--light-blue), var(--accent-blue));
+      border-radius: 25px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .pub-card a:hover::before {
+      opacity: 1;
+    }
+
+    .pub-card a span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pub-card a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, var(--deep-blue) 0%, var(--primary-blue) 100%);
+      padding: 2rem 0;
+      margin-top: 3rem;
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: footerShine 3s ease-in-out infinite;
+    }
+
+    @keyframes footerShine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    footer p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .pub-card {
+        padding: 2rem;
+        margin-bottom: 2rem;
+      }
+      
+      .pub-card h5 {
+        font-size: 1.3rem;
+      }
+      
+      .navbar .nav-link {
+        margin: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link active" href="publications.html">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="certifications.html">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Add padding to account for fixed navbar -->
+  <div style="padding-top: 100px;"></div>
+
+  <!-- Page Header -->
+  <div class="container page-header">
+    <h1>Publications</h1>
+  </div>
+
+  <!-- Publications Section -->
+  <section class="container mt-4 mb-5">
+
+    <div class="pub-card">
+      <h5>Topic Modeling and Identification in a Resource-Scarce Roman Urdu Language</h5>
+      <div class="pub-meta">
+        <p><strong>Authors:</strong> Afsa Riaz, Fariha Naeem, Mohsin Ali Memon, Amirita Dewani, Sania Bhatti, Memoona Sami</p>
+        <p><strong>Journal:</strong> KIET Journal of Computing & Information Sciences (Feb 2025)</p>
+      </div>
+      <div class="abstract">
+        <strong>Abstract:</strong> In an age dominated by the Internet revolution, companies are making their businesses available to diverse groups of customers by leveraging the usage of e-commerce. To keep track of customer satisfaction and a competitive edge in the market, e-commerce businesses need to scrutinize their customer reviews. The manual approach to analyzing customer reviews is time and effort consuming. Automated product review analysis exists but resource-poor languages like Roman Urdu lack such resources. To overcome this problem, this research presents a solution by incorporating Topic Modeling for Roman Urdu product reviews. A dataset of 8,000 Roman Urdu product reviews was curated from an online shopping platform. Various language-specific data cleaning steps were applied to data in the pre-processing step before experimentation. Different algorithms for Topic Modeling were implemented, out of them BERTopic produced outstanding results leaving the others behind. The results were also evaluated with an open-source dataset to check model generalization and reliability. Utilizing the power of machine learning and recent approaches, this study is a step forward to automated review analysis in the Roman Urdu language.
+      </div>
+      <a href="https://www.researchgate.net/publication/389503846_Topic_Modeling_and_Identification_in_a_Resource-Scarce_Roman_Urdu_Language?_sg%5B0%5D=7oSZl9DJ543KCJ4-ut2dtUC_pXM86j1o-t8w3BEpMBIhM6_WklMCYH6FTdnAlM6aCfhCV6a-SmHtx3v5Px44NJI-JS_Ka0hzM7-Z-6fj.A5_9h6Mv7sWx6pIvGTstv3e0I0bHBjw_gUAQC0i_Mw3BhHmsFfg3cbbxMey6vBljckqVHgE3_G3BCFkta3bN4g&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InB1YmxpY2F0aW9uIiwicGFnZSI6InByb2ZpbGUiLCJwb3NpdGlvbiI6InBhZ2VDb250ZW50In19" target="_blank"><span>Read Full Paper</span></a>
+    </div>
+
+    <div class="pub-card">
+      <h5>A Systematic Study on Diabetes Prediction using Machine Learning</h5>
+      <div class="pub-meta">
+        <p><strong>Authors:</strong> Afsa Riaz, Saba Saaed, Isma Farah Siddique</p>
+        <p><strong>Conference:</strong> KSII The 14th International Conference on Internet (ICONI) 2022. At: Jeju, South Korea (Dec 2022)</p>
+      </div>
+      <div class="abstract">
+        <strong>Abstract:</strong> Diabetes is one of the chronic diseases that can lead to severe health issues. A noticeable number of people every year is suffering from this disease. Diagnosis of diabetes should be done at right time to avoid serious health issues but this hectic process involves visiting patients at a diabetes center and consultation with health professionals. This problem can be simplified by the use of Machine Learning to predict this lethal disease. This paper presents a quick overview of the methodology and implementation of various Machine Learning algorithms involved in the process of diabetes prediction. The performance evaluation of different ML classifiers is also discussed along with their accuracy of classification. The major incentive of this research is to help medical professionals with the identification of diabetes at its early stages.
+      </div>
+      <a href="https://www.researchgate.net/publication/368770086_A_Systematic_Study_on_Diabetes_Prediction_using_Machine_Learning" target="_blank"><span>Read Full Paper</span></a>
+    </div>
+
+    <div class="pub-card">
+      <h5>A Survey on Artificial Intelligence-based Hand Gesture Recognition System</h5>
+      <div class="pub-meta">
+        <p><strong>Authors:</strong> Afsa Riaz, Fariha Naeem, Isma Farah Siddique</p>
+        <p><strong>Conference:</strong> The 17th Asia Pacific International Conference on Information Science and Technology (APIC-IST). At: Gyeongpo, South Korea (June 2022)</p>
+      </div>
+      <div class="abstract">
+        <strong>Abstract:</strong> Hand Gesture Recognition is considered to be one of the most highlighted areas in the field of machine learning and computer vision. The leading aim of hand gesture recognition research is to create a system that is capable of understanding hand motions for conveying information and device control. This survey presents a quick review of the working and implementation of hand gesture recognition systems. Different algorithms applied for the classification task are also discussed along with their precision of categorizing. The subsequent objective of hand-gesture recognition technology is the exclusion of conventional devices and the provision of natural means of interactivity in the human-to-computer disclosure.
+      </div>
+      <a href="https://www.researchgate.net/publication/364127872_A_Survey_on_Artificial_Intelligence-based_Hand_Gesture_Recognition_System" target="_blank"><span>Read Full Paper</span></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Afsa Riaz</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
